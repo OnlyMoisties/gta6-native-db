@@ -48,6 +48,15 @@
       "build": "PS5 01.002.001",
       "comment": "live 2026-11-26: returns the local ped ref"
     },
+    "0x307EF1D689D879F5": {
+      "name": "_0x307EF1D689D879F5",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "void",
+      "ps5_handler": "0x6BC8620",
+      "build": "PS5 01.002.001",
+      "comment": "local player sub-state reset (comp78880+4176 mode 5 -> 1); naming pass 2026-11-27: this run: writes mode/time fields of a local-player sub-object"
+    },
     "0x3C5C1656AED113D2": {
       "name": "_0x3C5C1656AED113D2",
       "confidence": "guess",
@@ -129,6 +138,20 @@
       "build": "PS5 01.002.001",
       "comment": "live 2026-11-26"
     },
+    "0x67F550CEA2069617": {
+      "name": "_0x67F550CEA2069617",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "ped"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6BBF820",
+      "build": "PS5 01.002.001",
+      "comment": "wanted info getter (only when wanted level > 0); naming pass 2026-11-27: this run: returns 0 unless PlayerComp4A+24316 (wanted level) > 0, then looks +51024 up in map xmmword_C906C60"
+    },
     "0x69669A8B7D0EE1ED": {
       "name": "_0x69669A8B7D0EE1ED",
       "confidence": "guess",
@@ -164,6 +187,21 @@
       "ps5_handler": "0x6BBEE40",
       "build": "PS5 01.002.001",
       "comment": "SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER (or swim); player comp +0x56B4; Arg(me).Arg(1.49f)"
+    },
+    "0x7242767019B55A14": {
+      "name": "_0x7242767019B55A14",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "character",
+          "comment": "(0/1)"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6CAEA90",
+      "build": "PS5 01.002.001",
+      "comment": "story character switch (Jason/Lucia) candidate; naming pass 2026-11-27: this run: uses the local player ped, references \"Jason\"/\"Lucia\""
     },
     "0x76DA47ADCB9CF589": {
       "name": "SET_PLAYER_INVINCIBLE_BUT_HAS_REACTIONS",
@@ -237,6 +275,20 @@
       "build": "PS5 01.002.001",
       "comment": "player comp byte +23980"
     },
+    "0x8D34043E3C6231B9": {
+      "name": "_0x8D34043E3C6231B9",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "BOOL",
+          "name": "player"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6C7FBB0",
+      "build": "PS5 01.002.001",
+      "comment": "IS_PLAYER_CONTROL_ON (candidate); naming pass 2026-11-27: this run: local player only; returns byte_C16C620 == 0"
+    },
     "0xB59B3DEC8EFBB72B": {
       "name": "_0xB59B3DEC8EFBB72B",
       "confidence": "guess",
@@ -254,6 +306,44 @@
       "ps5_handler": "0x6BBC130",
       "build": "PS5 01.002.001",
       "comment": "player comp flag +16 bit 25"
+    },
+    "0xB5A5A173743AAAFC": {
+      "name": "_0xB5A5A173743AAAFC",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "charKeyplayer"
+        },
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6C72C80",
+      "build": "PS5 01.002.001",
+      "comment": "SET_PLAYER_MODEL candidate A; naming pass 2026-11-27: this run: GTA V SET_PLAYER_MODEL shape; engine 0x5E45730 in the character code range; untested"
+    },
+    "0xB8BE88D853EF6F30": {
+      "name": "_0xB8BE88D853EF6F30",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "charKeyplayer"
+        },
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6C731B0",
+      "build": "PS5 01.002.001",
+      "comment": "SET_PLAYER_MODEL candidate B; naming pass 2026-11-27: this run: twin of candidate A (0x5E45810); untested"
     },
     "0xC1633965659D7DBA": {
       "name": "_0xC1633965659D7DBA",
@@ -390,6 +480,15 @@
       "ps5_handler": "0x6BB9B40",
       "build": "PS5 01.002.001",
       "comment": "reads player comp +24316 (same field SET_PLAYER_WANTED_LEVEL writes)"
+    },
+    "0xFBD63755D7BFF6D3": {
+      "name": "_0xFBD63755D7BFF6D3",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6B8B6F0",
+      "build": "PS5 01.002.001",
+      "comment": "local player is story ped check (player_story000_00/01); naming pass 2026-11-27: this run: compares the local player model with 0x6B13B6B43F959856 = mm3(\"player_story000_00\") and 0xFBF1DAE41545B75D = mm3(\"player_story000_01\") (names cracked in this run, anim.rpf)"
     }
   },
   "PED": {
@@ -650,6 +749,25 @@
       "ps5_handler": "0x6C3A540",
       "build": "PS5 01.002.001",
       "comment": "needs script ctx (feature_map_4)"
+    },
+    "0xCA75A408362AA4E5": {
+      "name": "IS_PED_MODEL",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "ped"
+        },
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6C34490",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: (ped, u64 model) -> q with PED class check"
     },
     "0xD9020AF1FD9C13AF": {
       "name": "_0xD9020AF1FD9C13AF",
@@ -1735,7 +1853,7 @@
     },
     "0x6641A3E95C5A9BCF": {
       "name": "_0x6641A3E95C5A9BCF",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "params": [
         {
           "type": "Entity",
@@ -1750,7 +1868,7 @@
       "return_type": "void",
       "ps5_handler": "0x6DB2DF0",
       "build": "PS5 01.002.001",
-      "comment": "SET_VEHICLE_PRESET (live look preset, CVehiclePresetDefinition); 0x2115B10(veh,0,preset,0): diffs applied recipes vs preset, sets comp30+0x2E4; invalid hash -> model default; feature_map_7 2.B"
+      "comment": "SET_VEHICLE_PRESET (live look preset, CVehiclePresetDefinition); 0x2115B10(veh,0,preset,0): diffs applied recipes vs preset, sets comp30+0x2E4; invalid hash -> model default; feature_map_7 2.B; live 2026-11-27: cycles the car preset looks"
     },
     "0x6B5AE56CDDA2D72A": {
       "name": "_0x6B5AE56CDDA2D72A",
@@ -2291,6 +2409,21 @@
     }
   },
   "STREAMING": {
+    "0x292E82253C0F6216": {
+      "name": "IS_MODEL_A_PED",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6CD2250",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: archetype kind (arch+153 & 7) == 6 (model_swap_research.md)"
+    },
     "0x8D3BF9249A7145EE": {
       "name": "HAS_MODEL_LOADED",
       "confidence": "likely",
@@ -2306,6 +2439,21 @@
       "build": "PS5 01.002.001",
       "comment": "true a few frames after REQUEST_MODEL"
     },
+    "0x8E930071290C4928": {
+      "name": "_0x8E930071290C4928",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6CD16B0",
+      "build": "PS5 01.002.001",
+      "comment": "IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (b); naming pass 2026-11-27: this run: MM3 model lookup returning q"
+    },
     "0x9DB903CF05D701C5": {
       "name": "REQUEST_MODEL",
       "confidence": "likely",
@@ -2320,6 +2468,66 @@
       "ps5_handler": "0x6CD1E10",
       "build": "PS5 01.002.001",
       "comment": "then poll HAS_MODEL_LOADED"
+    },
+    "0xD21824F5CAB09D98": {
+      "name": "IS_MODEL_A_VEHICLE",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6CD29B0",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: archetype kind == 5 (model_swap_research.md)"
+    },
+    "0xDF53BC95D788C9F5": {
+      "name": "_0xDF53BC95D788C9F5",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "key",
+          "comment": "(u32)"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6CA8F10",
+      "build": "PS5 01.002.001",
+      "comment": "REQUEST_MODEL (u32 key variant); naming pass 2026-11-27: this run: 0x6D0BD40 through table qword_B150480"
+    },
+    "0xF3059961D8B11E46": {
+      "name": "_0xF3059961D8B11E46",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6CD2B10",
+      "build": "PS5 01.002.001",
+      "comment": "IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (c); naming pass 2026-11-27: this run: MM3 model lookup returning q"
+    },
+    "0xF848F103C6D37271": {
+      "name": "_0xF848F103C6D37271",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "model",
+          "comment": "(u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6CD1C90",
+      "build": "PS5 01.002.001",
+      "comment": "IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE; naming pass 2026-11-27: this run: MM3 model lookup returning q"
     }
   },
   "CAMERA": {
@@ -2837,6 +3045,15 @@
     }
   },
   "MISC": {
+    "0x7F4740FDD1FC90FB": {
+      "name": "_GET_GAME_TIMER_SECONDS",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6BC63F0",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: returns xmmword_E799610/1000 (the ms timer the clock code uses)"
+    },
     "0xE6A2A7B65BB06E72": {
       "name": "_0xE6A2A7B65BB06E72",
       "confidence": "guess",
@@ -6060,15 +6277,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
     },
-    "0x0DD94444C5DCA0B1": {
-      "name": "_0x0DD94444C5DCA0B1",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B8A550",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
-    },
     "0x0DD97259FFBCB442": {
       "name": "_0x0DD97259FFBCB442",
       "confidence": "unnamed",
@@ -7879,15 +8087,6 @@
       "ps5_handler": "0x6BD8370",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
-    },
-    "0x14C14198DE653C4E": {
-      "name": "_0x14C14198DE653C4E",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B16A00",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
     },
     "0x14C1554868ED714E": {
       "name": "_0x14C1554868ED714E",
@@ -10094,15 +10293,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s2:u64/ent s4:int"
     },
-    "0x1EEF0DE8A8245FB6": {
-      "name": "_0x1EEF0DE8A8245FB6",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C249F0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent; returns INT"
-    },
     "0x1EF22F2F686C14C4": {
       "name": "_0x1EF22F2F686C14C4",
       "confidence": "unnamed",
@@ -11369,15 +11559,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
     },
-    "0x247EEB5028B53208": {
-      "name": "_0x247EEB5028B53208",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC6670",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
-    },
     "0x24871E0CADE84849": {
       "name": "_0x24871E0CADE84849",
       "confidence": "unnamed",
@@ -12270,15 +12451,6 @@
       "params": [],
       "return_type": "Any",
       "ps5_handler": "0x6C88D80",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
-    "0x292E82253C0F6216": {
-      "name": "_0x292E82253C0F6216",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD2250",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
@@ -13941,14 +14113,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent"
     },
-    "0x307EF1D689D879F5": {
-      "name": "_0x307EF1D689D879F5",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC8620",
-      "build": "PS5 01.002.001"
-    },
     "0x308436E3C5EA8917": {
       "name": "_0x308436E3C5EA8917",
       "confidence": "unnamed",
@@ -13984,15 +14148,6 @@
       "ps5_handler": "0x6CE93F0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int s2:int"
-    },
-    "0x30B2B1F2CA2DFA11": {
-      "name": "_0x30B2B1F2CA2DFA11",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C26050",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent"
     },
     "0x30B517F0D9A361B2": {
       "name": "_0x30B517F0D9A361B2",
@@ -14055,15 +14210,6 @@
       "ps5_handler": "0x6C939C0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
-    },
-    "0x30D35713A7A8A53C": {
-      "name": "_0x30D35713A7A8A53C",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C24B70",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0x30DC1268AEBAAB7C": {
       "name": "_0x30DC1268AEBAAB7C",
@@ -14378,15 +14524,6 @@
       "ps5_handler": "0x6DA1040",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:int s3:int"
-    },
-    "0x323021395B59566A": {
-      "name": "_0x323021395B59566A",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15580",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
     },
     "0x32616B30FE2E8248": {
       "name": "_0x32616B30FE2E8248",
@@ -17080,15 +17217,6 @@
       "ps5_handler": "0x6C35B10",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns FLOAT"
-    },
-    "0x3ECFDDB46CE4A0B3": {
-      "name": "_0x3ECFDDB46CE4A0B3",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC4650",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns FLOAT"
     },
     "0x3EE3A8EDB00C611A": {
       "name": "_0x3EE3A8EDB00C611A",
@@ -21718,15 +21846,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
-    "0x538F38AD956F1774": {
-      "name": "_0x538F38AD956F1774",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC6450",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0x539FE756AA0D1C8A": {
       "name": "_0x539FE756AA0D1C8A",
       "confidence": "unnamed",
@@ -24355,15 +24474,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
     },
-    "0x5E2192A205C1C357": {
-      "name": "_0x5E2192A205C1C357",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC57E0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
-    },
     "0x5E32AF5A98E5F836": {
       "name": "_0x5E32AF5A98E5F836",
       "confidence": "unnamed",
@@ -26483,15 +26593,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
     },
-    "0x67F550CEA2069617": {
-      "name": "_0x67F550CEA2069617",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BBF820",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:ent; returns INT"
-    },
     "0x6803B06A9E424E19": {
       "name": "_0x6803B06A9E424E19",
       "confidence": "unnamed",
@@ -27645,15 +27746,6 @@
       "ps5_handler": "0x6CE8C00",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int s2:u64/ent; returns INT"
-    },
-    "0x6D40C881B2E5A6F3": {
-      "name": "_0x6D40C881B2E5A6F3",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B14210",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
     },
     "0x6D433D5A67282592": {
       "name": "_0x6D433D5A67282592",
@@ -28831,15 +28923,6 @@
       "ps5_handler": "0x6B941E0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:int s3:int; returns INT"
-    },
-    "0x7242767019B55A14": {
-      "name": "_0x7242767019B55A14",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CAEA90",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
     },
     "0x726EE0B6994E3488": {
       "name": "_0x726EE0B6994E3488",
@@ -30150,15 +30233,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:int"
     },
-    "0x78887E27C51AC622": {
-      "name": "_0x78887E27C51AC622",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B14940",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int s2:int s3:int s4:int s5:int"
-    },
     "0x7889750644D82A6E": {
       "name": "_0x7889750644D82A6E",
       "confidence": "unnamed",
@@ -31020,15 +31094,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int s2:int"
     },
-    "0x7C6034E238A3B554": {
-      "name": "_0x7C6034E238A3B554",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15A40",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
-    },
     "0x7C6958A17E7DE0FA": {
       "name": "_0x7C6958A17E7DE0FA",
       "confidence": "unnamed",
@@ -31073,15 +31138,6 @@
       "ps5_handler": "0x6CACCD0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int s2:int s3:u64/ent; returns INT"
-    },
-    "0x7CA254F9DFD62ED1": {
-      "name": "_0x7CA254F9DFD62ED1",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C288E0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0x7CB0E71ADB135764": {
       "name": "_0x7CB0E71ADB135764",
@@ -31505,15 +31561,6 @@
       "ps5_handler": "0x6B72F20",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
-    },
-    "0x7F4740FDD1FC90FB": {
-      "name": "_0x7F4740FDD1FC90FB",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC63F0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0x7F5ACEFFA35F1771": {
       "name": "_0x7F5ACEFFA35F1771",
@@ -33642,15 +33689,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:u64/ent; returns INT"
     },
-    "0x88FE2CC95483DAE3": {
-      "name": "_0x88FE2CC95483DAE3",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B148F0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int s2:int"
-    },
     "0x88FE6F8BBBDA6E46": {
       "name": "_0x88FE6F8BBBDA6E46",
       "confidence": "unnamed",
@@ -34575,15 +34613,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s4:u64/ent s9:float s10:float"
     },
-    "0x8D34043E3C6231B9": {
-      "name": "_0x8D34043E3C6231B9",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C7FBB0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0x8D383C0A47FA2ECC": {
       "name": "_0x8D383C0A47FA2ECC",
       "confidence": "unnamed",
@@ -34880,15 +34909,6 @@
       "ps5_handler": "0x6C5FF60",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:int; returns INT"
-    },
-    "0x8E930071290C4928": {
-      "name": "_0x8E930071290C4928",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD16B0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0x8E96ED3AE167D537": {
       "name": "_0x8E96ED3AE167D537",
@@ -36772,15 +36792,6 @@
       "ps5_handler": "0x6C25400",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
-    "0x96963E57B68D659A": {
-      "name": "_0x96963E57B68D659A",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B168F0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
     },
     "0x969E32AABA75C352": {
       "name": "_0x969E32AABA75C352",
@@ -40568,15 +40579,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:u64/ent s4:int; returns INT"
     },
-    "0xA830EBBC8EF3BBB2": {
-      "name": "_0xA830EBBC8EF3BBB2",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC8B10",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0xA837DD93CB2953EE": {
       "name": "_0xA837DD93CB2953EE",
       "confidence": "unnamed",
@@ -42263,24 +42265,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent"
     },
-    "0xAF7AB7A9697D509F": {
-      "name": "_0xAF7AB7A9697D509F",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC4840",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
-    },
-    "0xAF864E5A1784B7A6": {
-      "name": "_0xAF864E5A1784B7A6",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15C40",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
-    },
     "0xAFA09F8BEEEE7FB7": {
       "name": "_0xAFA09F8BEEEE7FB7",
       "confidence": "unnamed",
@@ -42559,15 +42543,6 @@
       "ps5_handler": "0x6C43EC0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:int s4:int s5:int; returns INT"
-    },
-    "0xB0C7B08B39252AA9": {
-      "name": "_0xB0C7B08B39252AA9",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B167E0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
     },
     "0xB0CBE62C0A09C873": {
       "name": "_0xB0CBE62C0A09C873",
@@ -43698,15 +43673,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:u64/ent; returns INT"
     },
-    "0xB5A5A173743AAAFC": {
-      "name": "_0xB5A5A173743AAAFC",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C72C80",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent"
-    },
     "0xB5AD4707FB5E74A2": {
       "name": "_0xB5AD4707FB5E74A2",
       "confidence": "unnamed",
@@ -44406,15 +44372,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
     },
-    "0xB8BE88D853EF6F30": {
-      "name": "_0xB8BE88D853EF6F30",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C731B0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent"
-    },
     "0xB8D738A41F77B3E7": {
       "name": "_0xB8D738A41F77B3E7",
       "confidence": "unnamed",
@@ -44485,15 +44442,6 @@
       "return_type": "Any",
       "ps5_handler": "0x6D63B00",
       "build": "PS5 01.002.001"
-    },
-    "0xB900CCD4D815908B": {
-      "name": "_0xB900CCD4D815908B",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B16C50",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
     },
     "0xB9045DB19E7155F4": {
       "name": "_0xB9045DB19E7155F4",
@@ -44611,15 +44559,6 @@
       "ps5_handler": "0x6C38F80",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns FLOAT"
-    },
-    "0xB973BE8AF0D5B150": {
-      "name": "_0xB973BE8AF0D5B150",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15BF0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
     },
     "0xB97496400434A90C": {
       "name": "_0xB97496400434A90C",
@@ -45814,15 +45753,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:int s3:vec s5:float s7:float s8:int"
     },
-    "0xBE41E8F6E1A28D8F": {
-      "name": "_0xBE41E8F6E1A28D8F",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC46B0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns FLOAT"
-    },
     "0xBE533EC3A71E2B6E": {
       "name": "_0xBE533EC3A71E2B6E",
       "confidence": "unnamed",
@@ -46820,15 +46750,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int s2:u64/ent"
     },
-    "0xC2141194B0CD85A4": {
-      "name": "_0xC2141194B0CD85A4",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15680",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0xC2195EB4C8D8B319": {
       "name": "_0xC2195EB4C8D8B319",
       "confidence": "unnamed",
@@ -47223,15 +47144,6 @@
       "ps5_handler": "0x6B4B280",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
-    },
-    "0xC3A458699A45079D": {
-      "name": "_0xC3A458699A45079D",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B14F00",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
     },
     "0xC3D4FD797BAE1782": {
       "name": "_0xC3D4FD797BAE1782",
@@ -48680,15 +48592,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int s2:int s2:int s3:u64/ent"
     },
-    "0xCA75A408362AA4E5": {
-      "name": "_0xCA75A408362AA4E5",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C34490",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:ent s2:u64/ent; returns INT"
-    },
     "0xCA831A2D6C5430B0": {
       "name": "_0xCA831A2D6C5430B0",
       "confidence": "unnamed",
@@ -49622,15 +49525,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
-    "0xCE7502732F028AF2": {
-      "name": "_0xCE7502732F028AF2",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15530",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int"
-    },
     "0xCE775B6F898FBB90": {
       "name": "_0xCE775B6F898FBB90",
       "confidence": "unnamed",
@@ -50509,23 +50403,6 @@
       "ps5_handler": "0x6C63E20",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
-    },
-    "0xD20E6BAF34F4CF18": {
-      "name": "_0xD20E6BAF34F4CF18",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B16B80",
-      "build": "PS5 01.002.001"
-    },
-    "0xD21824F5CAB09D98": {
-      "name": "_0xD21824F5CAB09D98",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD29B0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0xD21B81F61BA480DD": {
       "name": "_0xD21B81F61BA480DD",
@@ -52121,14 +51998,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
     },
-    "0xD887F29B1E4B71CB": {
-      "name": "_0xD887F29B1E4B71CB",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC64F0",
-      "build": "PS5 01.002.001"
-    },
     "0xD888AA4834E08439": {
       "name": "_0xD888AA4834E08439",
       "confidence": "unnamed",
@@ -53459,15 +53328,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s3:u64/ent s4:u64/ent s5:int"
     },
-    "0xDF53BC95D788C9F5": {
-      "name": "_0xDF53BC95D788C9F5",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CA8F10",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
-    },
     "0xDF5BB823580520A2": {
       "name": "_0xDF5BB823580520A2",
       "confidence": "unnamed",
@@ -53844,15 +53704,6 @@
       "ps5_handler": "0x6C5BA00",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent"
-    },
-    "0xE140157F368C1995": {
-      "name": "_0xE140157F368C1995",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B148A0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0xE147135ADF6A01CF": {
       "name": "_0xE147135ADF6A01CF",
@@ -54579,15 +54430,6 @@
       "ps5_handler": "0x8A3B220",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
-    },
-    "0xE464B64A5E486E31": {
-      "name": "_0xE464B64A5E486E31",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B15D40",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:int s2:int s3:int s4:int s5:int"
     },
     "0xE469432E8083F500": {
       "name": "_0xE469432E8083F500",
@@ -57494,15 +57336,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent"
     },
-    "0xF03D6B0B7AB5351B": {
-      "name": "_0xF03D6B0B7AB5351B",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6AE6640",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s2:u64/ent"
-    },
     "0xF043FD1068E2C789": {
       "name": "_0xF043FD1068E2C789",
       "confidence": "unnamed",
@@ -58049,15 +57882,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent s2:u64/ent s4:int s5:int"
     },
-    "0xF3059961D8B11E46": {
-      "name": "_0xF3059961D8B11E46",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD2B10",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0xF307B174AC56920D": {
       "name": "_0xF307B174AC56920D",
       "confidence": "unnamed",
@@ -58522,15 +58346,6 @@
       "params": [],
       "return_type": "Any",
       "ps5_handler": "0x6BACEE0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
-    "0xF571BECC908646C4": {
-      "name": "_0xF571BECC908646C4",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C246E0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
@@ -59235,15 +59050,6 @@
       "ps5_handler": "0x6D1BF30",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s2:vec s5:int"
-    },
-    "0xF848F103C6D37271": {
-      "name": "_0xF848F103C6D37271",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD1C90",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0xF84A314BE7F31CCE": {
       "name": "_0xF84A314BE7F31CCE",
@@ -60123,15 +59929,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent"
     },
-    "0xFBD63755D7BFF6D3": {
-      "name": "_0xFBD63755D7BFF6D3",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B8B6F0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0xFBEE0B72DA4A38F0": {
       "name": "_0xFBEE0B72DA4A38F0",
       "confidence": "unnamed",
@@ -60140,15 +59937,6 @@
       "ps5_handler": "0x6BDDFC0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
-    },
-    "0xFBEEAF5B004818B1": {
-      "name": "_0xFBEEAF5B004818B1",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BC4710",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0xFBF3B1BC86379A34": {
       "name": "_0xFBF3B1BC86379A34",
@@ -61039,6 +60827,407 @@
       "comment": "arg slots (auto): s0:u64/ent"
     }
   },
+  "CLOCK": {
+    "0x14C14198DE653C4E": {
+      "name": "_POSIX_TIME_SUBTRACT_SECONDS",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "time"
+        },
+        {
+          "type": "int",
+          "name": "seconds"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B16A00",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: *arg0 -= arg1"
+    },
+    "0x323021395B59566A": {
+      "name": "_0x323021395B59566A",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "t"
+        },
+        {
+          "type": "int",
+          "name": "value"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B15580",
+      "build": "PS5 01.002.001",
+      "comment": "_POSIX_TIME_SET_FIELD (0x2F58760); naming pass 2026-11-27: this run: same family"
+    },
+    "0x6D40C881B2E5A6F3": {
+      "name": "PAUSE_CLOCK",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "int",
+          "name": "toggle"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B14210",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: writes byte_C354BA0 = arg!=0 (+flag bit 9 on a clock object); getter 0xE140157F368C1995 reads the same byte"
+    },
+    "0x78887E27C51AC622": {
+      "name": "_0x78887E27C51AC622",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "dt"
+        },
+        {
+          "type": "int",
+          "name": "y"
+        },
+        {
+          "type": "int",
+          "name": "mo"
+        },
+        {
+          "type": "int",
+          "name": "d"
+        },
+        {
+          "type": "int",
+          "name": "h"
+        },
+        {
+          "type": "int",
+          "name": "mi"
+        },
+        {
+          "type": "int",
+          "name": "s"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B14940",
+      "build": "PS5 01.002.001",
+      "comment": "_ADD_TIME_TO_DATE_TIME (y,m,d,h,mi,s); naming pass 2026-11-27: this run: unpacks *dt (0x23EF120), adds fields (0x23EF7E0, 0x537AA10), month/year carry from 1971 (RDR2 _ADD_TIME_TO_DATE_TIME)"
+    },
+    "0x7C6034E238A3B554": {
+      "name": "_0x7C6034E238A3B554",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "t"
+        },
+        {
+          "type": "int",
+          "name": "value"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B15A40",
+      "build": "PS5 01.002.001",
+      "comment": "_POSIX_TIME_SET_FIELD (0x2F58800); naming pass 2026-11-27: this run: same family"
+    },
+    "0x88FE2CC95483DAE3": {
+      "name": "ADD_TO_CLOCK_TIME",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "int",
+          "name": "hours"
+        },
+        {
+          "type": "int",
+          "name": "minutes"
+        },
+        {
+          "type": "int",
+          "name": "seconds"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B148F0",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: engine 0x1523C70 adds a1 h / a2 min / a3 s to g_GameClock with carry, then refreshes the day (0x23EF4A0); GTA V/RDR2 same 3-int shape"
+    },
+    "0x96963E57B68D659A": {
+      "name": "_0x96963E57B68D659A",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "p0"
+        },
+        {
+          "type": "int",
+          "name": "p1"
+        },
+        {
+          "type": "Any",
+          "name": "x6"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B168F0",
+      "build": "PS5 01.002.001",
+      "comment": "_CONVERT_POSIX_TIME variant (2 ints + 6 out); naming pass 2026-11-27: this run: sibling of 0xB0C7B08B39252AA9"
+    },
+    "0xAF864E5A1784B7A6": {
+      "name": "_0xAF864E5A1784B7A6",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "t"
+        },
+        {
+          "type": "int",
+          "name": "value"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B15C40",
+      "build": "PS5 01.002.001",
+      "comment": "_POSIX_TIME_SET_FIELD (0x2F58D70); naming pass 2026-11-27: this run: same family"
+    },
+    "0xB0C7B08B39252AA9": {
+      "name": "_0xB0C7B08B39252AA9",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "posix"
+        },
+        {
+          "type": "Any",
+          "name": "y"
+        },
+        {
+          "type": "Any",
+          "name": "mo"
+        },
+        {
+          "type": "Any",
+          "name": "d"
+        },
+        {
+          "type": "Any",
+          "name": "h"
+        },
+        {
+          "type": "Any",
+          "name": "mi"
+        },
+        {
+          "type": "Any",
+          "name": "s"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B167E0",
+      "build": "PS5 01.002.001",
+      "comment": "_CONVERT_POSIX_TIME (to y/m/d/h/m/s); naming pass 2026-11-27: this run: 1 int + 6 out pointers (RDR2 GET_POSIX_TIME shape)"
+    },
+    "0xB900CCD4D815908B": {
+      "name": "_0xB900CCD4D815908B",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "p0"
+        },
+        {
+          "type": "Any",
+          "name": "x6"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B16C50",
+      "build": "PS5 01.002.001",
+      "comment": "_GET_GAME_CLOCK_AS_POSIX (out ptrs); naming pass 2026-11-27: this run: reads g_GameClock year-1971"
+    },
+    "0xB973BE8AF0D5B150": {
+      "name": "_0xB973BE8AF0D5B150",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "t"
+        },
+        {
+          "type": "int",
+          "name": "value"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B15BF0",
+      "build": "PS5 01.002.001",
+      "comment": "_POSIX_TIME_SET_FIELD (0x2F58CD0); naming pass 2026-11-27: this run: same family"
+    },
+    "0xC2141194B0CD85A4": {
+      "name": "_0xC2141194B0CD85A4",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "p0"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6B15680",
+      "build": "PS5 01.002.001",
+      "comment": "_GET_GAME_CLOCK_AS_POSIX (variant); naming pass 2026-11-27: this run: reads g_GameClock year-1971 and converts"
+    },
+    "0xC3A458699A45079D": {
+      "name": "_0xC3A458699A45079D",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "t"
+        },
+        {
+          "type": "int",
+          "name": "value"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B14F00",
+      "build": "PS5 01.002.001",
+      "comment": "_POSIX_TIME_SET_FIELD (0x2F586C0); naming pass 2026-11-27: this run: same unpack/repack family as _POSIX_TIME_SET_HOUR"
+    },
+    "0xCE7502732F028AF2": {
+      "name": "_POSIX_TIME_SET_HOUR",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "t"
+        },
+        {
+          "type": "int",
+          "name": "hour"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B15530",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: 0x2F58E10: unpack, accept hour<=23, repack (epoch 1970)"
+    },
+    "0xD20E6BAF34F4CF18": {
+      "name": "_RESET_MILLISECONDS_PER_GAME_MINUTE",
+      "confidence": "likely",
+      "params": [],
+      "return_type": "void",
+      "ps5_handler": "0x6B16B80",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: writes dword_AFB2690 = 5000, the global SET_MILLISECONDS_PER_GAME_MINUTE writes (default 5 s per game minute)"
+    },
+    "0xE140157F368C1995": {
+      "name": "_IS_CLOCK_PAUSED",
+      "confidence": "likely",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6B148A0",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: returns byte_C354BA0 written by PAUSE_CLOCK 0x6D40C881B2E5A6F3"
+    },
+    "0xE464B64A5E486E31": {
+      "name": "_0xE464B64A5E486E31",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "int_",
+          "comment": "dt"
+        },
+        {
+          "type": "int",
+          "name": "x6"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6B15D40",
+      "build": "PS5 01.002.001",
+      "comment": "_ADD_TIME_TO_DATE_TIME variant; naming pass 2026-11-27: this run: same body shape as 0x78887E27C51AC622"
+    }
+  },
+  "HUD": {
+    "0x30B2B1F2CA2DFA11": {
+      "name": "_0x30B2B1F2CA2DFA11",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "p0"
+        },
+        {
+          "type": "Any",
+          "name": "out"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6C26050",
+      "build": "PS5 01.002.001",
+      "comment": "localised/label string op (string table lookup); naming pass 2026-11-27: this run: fills an out buffer from a table keyed through 0x1F6B340(.., 0x20419FC1)"
+    },
+    "0xF03D6B0B7AB5351B": {
+      "name": "_0xF03D6B0B7AB5351B",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "p0"
+        },
+        {
+          "type": "int",
+          "name": "p1"
+        },
+        {
+          "type": "Any",
+          "name": "p2"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6AE6640",
+      "build": "PS5 01.002.001",
+      "comment": "localised string op (Rage.fwLocalisedStringScript); naming pass 2026-11-27: this run: references the \"Rage.fwLocalisedStringScript\" type; walks a string table"
+    }
+  },
+  "HUD/APP": {
+    "0x0DD94444C5DCA0B1": {
+      "name": "_GET_GALLERY_APP_LABEL_HASH",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "int",
+          "name": "index"
+        },
+        {
+          "type": "BOOL",
+          "name": "max"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6B8A550",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: formats \"GALLERY_APP_%d\" or \"GALLERY_APP_%d_MAX\" and hashes it with the engine string hasher (vtable qword_DDB0420+40 == atStringHash_lc, lower-case joaat)"
+    }
+  },
   "INVENTORY": {
     "0xB5861D31A27F7772": {
       "name": "_0xB5861D31A27F7772",
@@ -61089,6 +61278,173 @@
       "ps5_handler": "0x6BDEF70",
       "build": "PS5 01.002.001",
       "comment": "EXECUTE_INVENTORY_TRANSACTION (script txn struct type 0x23D1470118D0F6AD); struct copied by 0x39B2130 into desc off_A1CB9D0, then 0x56C32D0 (service gate)"
+    }
+  },
+  "MISC (STRING/ID)": {
+    "0x1EEF0DE8A8245FB6": {
+      "name": "_0x1EEF0DE8A8245FB6",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "id",
+          "comment": "a"
+        },
+        {
+          "type": "Any",
+          "name": "id1",
+          "comment": "b"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6C249F0",
+      "build": "PS5 01.002.001",
+      "comment": "_ARE_TYPED_IDS_EQUAL (ARE_STRINGS_EQUAL analogue); naming pass 2026-11-27: this run: both validated by 0x6E383D0; equal when same type and value (type 3: u64; type 2: int + u64)"
+    },
+    "0x30D35713A7A8A53C": {
+      "name": "_0x30D35713A7A8A53C",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "id",
+          "comment": "(16-byte typed id: type 3 = u64, type 2 = int+u64)"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6C24B70",
+      "build": "PS5 01.002.001",
+      "comment": "_GET_HASH_KEY_OF_TYPED_ID (GET_HASH_KEY analogue); naming pass 2026-11-27: this run: validates the id (0x6E383D0), formats it (\"%s %ld\" / \"%s %d %lu\", 0x8BC8C0), then inline case-sensitive joaat over the text"
+    },
+    "0x7CA254F9DFD62ED1": {
+      "name": "_IS_TYPED_ID_LOCAL",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "id"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6C288E0",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: compares the id with the current/local id block (xmmword_E423D08 or ymmword_E4273D8)"
+    },
+    "0xF571BECC908646C4": {
+      "name": "_0xF571BECC908646C4",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Any",
+          "name": "id"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6C246E0",
+      "build": "PS5 01.002.001",
+      "comment": "_IS_TYPED_ID_VALID (IS_STRING_NULL analogue); naming pass 2026-11-27: this run: returns 0x85C4610(id, ..., 1), the same check 0x6E383D0 uses before every id op"
+    }
+  },
+  "MISC (WEATHER)": {
+    "0x247EEB5028B53208": {
+      "name": "_0x247EEB5028B53208",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "BOOL",
+          "name": "p0"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6BC6670",
+      "build": "PS5 01.002.001",
+      "comment": "weather-block bool setter (byte_D796D50); naming pass 2026-11-27: this run: writes byte_D796D50 = arg!=0; getter 0x538F38AD956F1774"
+    },
+    "0x3ECFDDB46CE4A0B3": {
+      "name": "_0x3ECFDDB46CE4A0B3",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6BC4650",
+      "build": "PS5 01.002.001",
+      "comment": "GET_RAIN_LEVEL (weather state float +4); naming pass 2026-11-27: this run: returns xmmword_D796D80+4 (weather state block next to the weather type table)"
+    },
+    "0x538F38AD956F1774": {
+      "name": "_0x538F38AD956F1774",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6BC6450",
+      "build": "PS5 01.002.001",
+      "comment": "weather-block bool getter (byte_D796D50); naming pass 2026-11-27: this run: returns byte_D796D50"
+    },
+    "0x5E2192A205C1C357": {
+      "name": "_0x5E2192A205C1C357",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Hash",
+          "name": "weather"
+        },
+        {
+          "type": "Any",
+          "name": "p1"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6BC57E0",
+      "build": "PS5 01.002.001",
+      "comment": "SET_WEATHER_TYPE_* (by hash, alias table); naming pass 2026-11-27: this run: remaps the hash through the D796A50 alias table like 0xB01E03C4CC699E96"
+    },
+    "0xA830EBBC8EF3BBB2": {
+      "name": "_GET_OVERRIDE_WEATHER",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6BC8B10",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: returns (int)qword_D796CC0"
+    },
+    "0xAF7AB7A9697D509F": {
+      "name": "_0xAF7AB7A9697D509F",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "float",
+          "name": "level"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6BC4840",
+      "build": "PS5 01.002.001",
+      "comment": "SET_RAIN (level); naming pass 2026-11-27: this run: writes xmmword_ABAB480+4 and max-combines with the neighbour levels unless locked (byte_E7586B1)"
+    },
+    "0xBE41E8F6E1A28D8F": {
+      "name": "_0xBE41E8F6E1A28D8F",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6BC46B0",
+      "build": "PS5 01.002.001",
+      "comment": "GET_SNOW_LEVEL (weather state float +8); naming pass 2026-11-27: this run: returns xmmword_D796D80+8"
+    },
+    "0xD887F29B1E4B71CB": {
+      "name": "CLEAR_OVERRIDE_WEATHER",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "void",
+      "ps5_handler": "0x6BC64F0",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: zeroes qword_D796CC0 in the weather block; 0xA830EBBC8EF3BBB2 returns it"
+    },
+    "0xFBEEAF5B004818B1": {
+      "name": "GET_WIND_SPEED",
+      "confidence": "guess",
+      "params": [],
+      "return_type": "Any",
+      "ps5_handler": "0x6BC4710",
+      "build": "PS5 01.002.001",
+      "comment": "naming pass 2026-11-27: this run: returns the length of a wind vector (sum of two vec4 at +0x170/+0x180) or an override value"
     }
   },
   "RENDER": {

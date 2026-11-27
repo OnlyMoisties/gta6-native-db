@@ -36,7 +36,7 @@ Script native database for **Grand Theft Auto VI**: every native's 64-bit hash, 
 | | Count |
 |---|---|
 | Natives (hash + handler) | 6,649 |
-| Named | 163 |
+| Named | 211 |
 | Confirmed in game | 18 |
 
 `confidence` is one of:
