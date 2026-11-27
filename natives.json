@@ -1,5 +1,36 @@
 {
   "PLAYER": {
+    "0x0AB768C90340657C": {
+      "name": "CHANGE_PLAYER_PED",
+      "confidence": "confirmed",
+      "params": [
+        {
+          "type": "Any",
+          "name": "player",
+          "comment": "(0)"
+        },
+        {
+          "type": "Entity",
+          "name": "ped"
+        },
+        {
+          "type": "BOOL",
+          "name": "p2"
+        },
+        {
+          "type": "BOOL",
+          "name": "p3"
+        },
+        {
+          "type": "BOOL",
+          "name": "p4"
+        }
+      ],
+      "return_type": "BOOL",
+      "ps5_handler": "0x6C7C7A0",
+      "build": "PS5 01.002.001",
+      "comment": "live 2026-11-27: (0, ped ref, 0,0,0) switches the player into any ped (Jason/Lucia/Mandy/ambient); engine 0x5E2A040 -> SetLocalPlayerPed 0x29DC830"
+    },
     "0x11DC91E6D75B42D3": {
       "name": "SET_MAX_WANTED_LEVEL",
       "confidence": "confirmed",
@@ -630,6 +661,24 @@
       "build": "PS5 01.002.001",
       "comment": "Arg(ped).Arg(1.0f) = full heal; live 2026-11-26: refills sprint stamina (not health)"
     },
+    "0x7CB2C44217AD78A0": {
+      "name": "_0x7CB2C44217AD78A0",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "int",
+          "name": "request"
+        },
+        {
+          "type": "Any",
+          "name": "p1"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6BB5400",
+      "build": "PS5 01.002.001",
+      "comment": "FINALIZE appearance request; engine 0x5C48470(h, type, onLoaded, onFail) - the load callback reports ready"
+    },
     "0x84FAC91ED5FE7B56": {
       "name": "_0x84FAC91ED5FE7B56",
       "confidence": "guess",
@@ -700,7 +749,7 @@
       "return_type": "void",
       "ps5_handler": "0x6BB2990",
       "build": "PS5 01.002.001",
-      "comment": "APPLY appearance request to ped; after REQUEST is ready: clothes change"
+      "comment": "MERGE a ped's look into an appearance request; was named \"apply\"; it merges a look into the request (outfits_research.md pass 2); after REQUEST is ready: clothes change"
     },
     "0xBF1794B1E83F8039": {
       "name": "GET_PED_BONE_COORDS",
@@ -748,7 +797,7 @@
       "return_type": "Entity",
       "ps5_handler": "0x6C3A540",
       "build": "PS5 01.002.001",
-      "comment": "needs script ctx (feature_map_4)"
+      "comment": "needs a running script context (0x32DB970); from a plugin use engine Ped_CreateFromDescriptor 0x2AF2290; needs script ctx (feature_map_4)"
     },
     "0xCA75A408362AA4E5": {
       "name": "IS_PED_MODEL",
@@ -768,6 +817,24 @@
       "ps5_handler": "0x6C34490",
       "build": "PS5 01.002.001",
       "comment": "naming pass 2026-11-27: this run: (ped, u64 model) -> q with PED class check"
+    },
+    "0xCB938A84ADA7AA53": {
+      "name": "_0xCB938A84ADA7AA53",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "ped"
+        },
+        {
+          "type": "int",
+          "name": "request"
+        }
+      ],
+      "return_type": "Any",
+      "ps5_handler": "0x6BAFBE0",
+      "build": "PS5 01.002.001",
+      "comment": "APPLY appearance request to ped; the real apply (engine 0x5C38EE0 + refresh 0x256FF10); see outfits_research.md pass 2"
     },
     "0xD9020AF1FD9C13AF": {
       "name": "_0xD9020AF1FD9C13AF",
@@ -1149,6 +1216,32 @@
       "build": "PS5 01.002.001",
       "comment": "writes ent+0x88 u16; getter 0xD56B797C20DBF2F3"
     },
+    "0x593B6EB7211B62A3": {
+      "name": "IS_ENTITY_PLAYING_ANIM",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "p0"
+        },
+        {
+          "type": "Any",
+          "name": "dict"
+        },
+        {
+          "type": "Any",
+          "name": "clip"
+        },
+        {
+          "type": "int",
+          "name": "flags"
+        }
+      ],
+      "return_type": "BOOL",
+      "ps5_handler": "0x6B63630",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6B63630"
+    },
     "0x5ACC207E04945AEF": {
       "name": "GET_ENTITY_SPEED",
       "confidence": "likely",
@@ -1189,6 +1282,28 @@
       "return_type": "Any",
       "ps5_handler": "0x6B5EE70",
       "build": "PS5 01.002.001"
+    },
+    "0x61D7758C9D8ADFC7": {
+      "name": "GET_ENTITY_ANIM_CURRENT_TIME",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "p0"
+        },
+        {
+          "type": "Any",
+          "name": "dict"
+        },
+        {
+          "type": "Any",
+          "name": "clip"
+        }
+      ],
+      "return_type": "float",
+      "ps5_handler": "0x6B6B990",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6B6B990"
     },
     "0x6C024422F1CAC1EA": {
       "name": "SET_ENTITY_ANGULAR_VELOCITY",
@@ -2262,6 +2377,33 @@
     }
   },
   "TASK": {
+    "0x2BF15FF56800C95E": {
+      "name": "STOP_ANIM_TASK",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "ped"
+        },
+        {
+          "type": "Any",
+          "name": "dict"
+        },
+        {
+          "type": "Any",
+          "name": "clip"
+        },
+        {
+          "type": "float",
+          "name": "blend",
+          "comment": "out"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6D1D1C0",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6D1D1C0"
+    },
     "0x3020D780C1CFFDD7": {
       "name": "TASK_ENTER_VEHICLE",
       "confidence": "likely",
@@ -2301,6 +2443,39 @@
       "ps5_handler": "0x6AE1BA0",
       "build": "PS5 01.002.001",
       "comment": "live: ran, player not moved (task queue loses to player control); use SET_PED_INTO_VEHICLE 0xEE3A097B6582F6EB"
+    },
+    "0x8A0947B3918CD635": {
+      "name": "CLEAR_PED_TASKS_IMMEDIATELY",
+      "confidence": "guess",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "ped"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6D2E960",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6D2E960"
+    },
+    "0xB818030E885E113A": {
+      "name": "TASK_PLAY_ANIM",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Entity",
+          "name": "ped"
+        },
+        {
+          "type": "Any",
+          "name": "params",
+          "comment": "(dict, clip, start, speed, weight, blend in/out, flags)"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6D3E140",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6D3E140; takes a parameter struct, see animations_research.md"
     }
   },
   "OBJECT": {
@@ -2469,6 +2644,35 @@
       "build": "PS5 01.002.001",
       "comment": "then poll HAS_MODEL_LOADED"
     },
+    "0xAC5CC2B9B89CEBAF": {
+      "name": "REMOVE_ANIM_DICT",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Any",
+          "name": "dict"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6CD0D30",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6CD0D30"
+    },
+    "0xCDE06B4B579D5D52": {
+      "name": "REQUEST_ANIM_DICT",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Any",
+          "name": "dict",
+          "comment": "(joaat lower)"
+        }
+      ],
+      "return_type": "void",
+      "ps5_handler": "0x6CD12E0",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6CD12E0; names are joaat32 of lower-case dictionary"
+    },
     "0xD21824F5CAB09D98": {
       "name": "IS_MODEL_A_VEHICLE",
       "confidence": "likely",
@@ -2499,6 +2703,20 @@
       "build": "PS5 01.002.001",
       "comment": "REQUEST_MODEL (u32 key variant); naming pass 2026-11-27: this run: 0x6D0BD40 through table qword_B150480"
     },
+    "0xF280EAF2AC80BB34": {
+      "name": "_DOES_ANIM_DICT_EXIST",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Any",
+          "name": "dict"
+        }
+      ],
+      "return_type": "BOOL",
+      "ps5_handler": "0x6CD1830",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6CD1830"
+    },
     "0xF3059961D8B11E46": {
       "name": "_0xF3059961D8B11E46",
       "confidence": "guess",
@@ -2528,6 +2746,20 @@
       "ps5_handler": "0x6CD1C90",
       "build": "PS5 01.002.001",
       "comment": "IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE; naming pass 2026-11-27: this run: MM3 model lookup returning q"
+    },
+    "0xFF64BF35D8009017": {
+      "name": "HAS_ANIM_DICT_LOADED",
+      "confidence": "likely",
+      "params": [
+        {
+          "type": "Any",
+          "name": "dict"
+        }
+      ],
+      "return_type": "BOOL",
+      "ps5_handler": "0x6CD1940",
+      "build": "PS5 01.002.001",
+      "comment": "handler 0x6CD1940"
     }
   },
   "CAMERA": {
@@ -5583,15 +5815,6 @@
       "ps5_handler": "0x6C6F3F0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
-    },
-    "0x0AB768C90340657C": {
-      "name": "_0x0AB768C90340657C",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6C7C7A0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s3:int s4:int s5:int; returns INT"
     },
     "0x0ACC0AA2A49B0ABF": {
       "name": "_0x0ACC0AA2A49B0ABF",
@@ -13144,15 +13367,6 @@
       "ps5_handler": "0x6BC5700",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:int; returns INT"
-    },
-    "0x2BF15FF56800C95E": {
-      "name": "_0x2BF15FF56800C95E",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6D1D1C0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:int s3:int s4:float"
     },
     "0x2BFC148BF0492F25": {
       "name": "_0x2BFC148BF0492F25",
@@ -23238,15 +23452,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:u64/ent"
     },
-    "0x593B6EB7211B62A3": {
-      "name": "_0x593B6EB7211B62A3",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B63630",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s4:byte; returns INT"
-    },
     "0x59419E5A4F5129FB": {
       "name": "_0x59419E5A4F5129FB",
       "confidence": "unnamed",
@@ -25192,15 +25397,6 @@
       "ps5_handler": "0x6D98A80",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s3:int"
-    },
-    "0x61D7758C9D8ADFC7": {
-      "name": "_0x61D7758C9D8ADFC7",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6B6B990",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:int s3:int; returns FLOAT"
     },
     "0x61DE3301D84733A6": {
       "name": "_0x61DE3301D84733A6",
@@ -31148,15 +31344,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
     },
-    "0x7CB2C44217AD78A0": {
-      "name": "_0x7CB2C44217AD78A0",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BB5400",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
-    },
     "0x7CCAEC052B6D8675": {
       "name": "_0x7CCAEC052B6D8675",
       "confidence": "unnamed",
@@ -33948,15 +34135,6 @@
       "ps5_handler": "0x6D52480",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
-    "0x8A0947B3918CD635": {
-      "name": "_0x8A0947B3918CD635",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6D2E960",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent"
     },
     "0x8A0D044446E8FB87": {
       "name": "_0x8A0D044446E8FB87",
@@ -41494,15 +41672,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent"
     },
-    "0xAC5CC2B9B89CEBAF": {
-      "name": "_0xAC5CC2B9B89CEBAF",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD0D30",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
-    },
     "0xAC66D0CB3FDB7965": {
       "name": "_0xAC66D0CB3FDB7965",
       "confidence": "unnamed",
@@ -44202,15 +44371,6 @@
       "ps5_handler": "0x6B7C860",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s2:int"
-    },
-    "0xB818030E885E113A": {
-      "name": "_0xB818030E885E113A",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6D3E140",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:u64/ent"
     },
     "0xB81803F7C1D71069": {
       "name": "_0xB81803F7C1D71069",
@@ -48925,15 +49085,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:int s3:int s4:int s5:int; returns INT"
     },
-    "0xCB938A84ADA7AA53": {
-      "name": "_0xCB938A84ADA7AA53",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6BAFBE0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent s1:u64/ent s2:int s3:u64/ent s4:int; returns INT"
-    },
     "0xCB94482DD1E29278": {
       "name": "_0xCB94482DD1E29278",
       "confidence": "unnamed",
@@ -49382,15 +49533,6 @@
       "ps5_handler": "0x6AF7A90",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
-    },
-    "0xCDE06B4B579D5D52": {
-      "name": "_0xCDE06B4B579D5D52",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD12E0",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent"
     },
     "0xCDE1A593D6456087": {
       "name": "_0xCDE1A593D6456087",
@@ -57783,15 +57925,6 @@
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
     },
-    "0xF280EAF2AC80BB34": {
-      "name": "_0xF280EAF2AC80BB34",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD1830",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
-    },
     "0xF29380B47E3A6801": {
       "name": "_0xF29380B47E3A6801",
       "confidence": "unnamed",
@@ -60699,15 +60832,6 @@
       "ps5_handler": "0x6C373F0",
       "build": "PS5 01.002.001",
       "comment": "arg slots (auto): s0:ent; returns INT"
-    },
-    "0xFF64BF35D8009017": {
-      "name": "_0xFF64BF35D8009017",
-      "confidence": "unnamed",
-      "params": [],
-      "return_type": "Any",
-      "ps5_handler": "0x6CD1940",
-      "build": "PS5 01.002.001",
-      "comment": "arg slots (auto): s0:u64/ent; returns INT"
     },
     "0xFF6F18C5F9E9CDA0": {
       "name": "_0xFF6F18C5F9E9CDA0",

@@ -7,6 +7,7 @@
 // Entity / Vector3 arguments are 16 bytes (two 8-byte slots).
 
 namespace PLAYER {
+	static BOOL CHANGE_PLAYER_PED(Any player, Entity ped, BOOL p2, BOOL p3, BOOL p4) { return invoke<BOOL>(0x0AB768C90340657C, player, ped, p2, p3, p4); }
 	static void SET_MAX_WANTED_LEVEL(int level) { return invoke<void>(0x11DC91E6D75B42D3, level); }
 	static Any GET_MAX_WANTED_LEVEL() { return invoke<Any>(0x1D4867B52FB3052E); } // likely
 	static Any PLAYER_ID() { return invoke<Any>(0x26A8372BB81C7A4F); } // guess
@@ -49,13 +50,15 @@ namespace PED {
 	static void SET_PED_CONFIG_FLAG(Entity ped, int flagId, BOOL p2) { return invoke<void>(0x40BE3B9CE6EC01B3, ped, flagId, p2); } // likely
 	static Any GET_PED_MAX_HEALTH(Entity ped) { return invoke<Any>(0x49EC11AA34BD501D, ped); } // likely
 	static void SET_PED_STAMINA_FULL_FRACTION(Entity ped, float p1) { return invoke<void>(0x76405DE098A97F2F, ped, p1); }
+	static void _0x7CB2C44217AD78A0(int request, Any p1) { return invoke<void>(0x7CB2C44217AD78A0, request, p1); } // likely: FINALIZE appearance request; engine 0x5C48470(h, type, onLoaded, onFail) - the load callba
 	static Entity _0x84FAC91ED5FE7B56(Hash model, Any p1) { return invoke<Entity>(0x84FAC91ED5FE7B56, model, p1); } // guess: CREATE_PED (variant); same core 0x2AC0790
 	static Entity _0x93E1FB3064ED723C(Entity ped) { return invoke<Entity>(0x93E1FB3064ED723C, ped); } // guess: ped comp71+1432 entity (last vehicle or mount)
 	static void _0x9FB536C1F4096ED3(Hash outfit, Hash variant, Any outHandle) { return invoke<void>(0x9FB536C1F4096ED3, outfit, variant, outHandle); } // likely: REQUEST outfit appearance (GTA VI's SET_PED_COMPONENT_VARIATION); feature_map_4 4c.1
-	static void _0xB50C7619AE6B8700(Entity ped, Hash requestHandle) { return invoke<void>(0xB50C7619AE6B8700, ped, requestHandle); } // likely: APPLY appearance request to ped; after REQUEST is ready: clothes change
+	static void _0xB50C7619AE6B8700(Entity ped, Hash requestHandle) { return invoke<void>(0xB50C7619AE6B8700, ped, requestHandle); } // likely: MERGE a ped's look into an appearance request; was named "apply"; it merges a look into th
 	static Vector3 GET_PED_BONE_COORDS(Entity ped, int boneId, Vector3 offset) { return invoke<Vector3>(0xBF1794B1E83F8039, ped, boneId, offset); } // guess
 	static Entity CREATE_PED(Hash modelu64, Vector3 pos, float heading, Any p3) { return invoke<Entity>(0xC3A8018F37C83A00, modelu64, pos, heading, p3); } // likely
 	static Any IS_PED_MODEL(Entity ped, Hash model) { return invoke<Any>(0xCA75A408362AA4E5, ped, model); } // guess
+	static Any _0xCB938A84ADA7AA53(Entity ped, int request) { return invoke<Any>(0xCB938A84ADA7AA53, ped, request); } // likely: APPLY appearance request to ped; the real apply (engine 0x5C38EE0 + refresh 0x256FF10); se
 	static void _0xD9020AF1FD9C13AF(Entity ped, float p1) { return invoke<void>(0xD9020AF1FD9C13AF, ped, p1); } // guess: SET_PED_HEALTH_COMP_FLOAT_A8 (unknown); healthcomp+0xA8 = f
 	static Entity GET_VEHICLE_PED_IS_IN(Entity ped, BOOL includeLast) { return invoke<Entity>(0xE5D157829F6B52FE, ped, includeLast); } // likely
 	static void _0xF3C87E2F9F2FF6B1(Any out) { return invoke<void>(0xF3C87E2F9F2FF6B1, out); } // guess: new empty appearance request
@@ -78,9 +81,11 @@ namespace ENTITY {
 	static void ATTACH_ENTITY_TO_ENTITY(Entity p0, Entity target, int bone, Vector3 offset, Vector3 rot, int p5, int p6, int p7, int p8) { return invoke<void>(0x54F86920946442C7, p0, target, bone, offset, rot, p5, p6, p7, p8); } // likely
 	static Any DOES_ENTITY_HAVE_DRAWABLE(Entity p0) { return invoke<Any>(0x5650E9B5DFB780F2, p0); } // guess
 	static void SET_ENTITY_LOD_DIST(Entity p0, int dist) { return invoke<void>(0x58378840A04BF80F, p0, dist); } // guess
+	static BOOL IS_ENTITY_PLAYING_ANIM(Entity p0, Any dict, Any clip, int flags) { return invoke<BOOL>(0x593B6EB7211B62A3, p0, dict, clip, flags); } // likely
 	static Any GET_ENTITY_SPEED(Entity p0) { return invoke<Any>(0x5ACC207E04945AEF, p0); } // likely
 	static Any GET_ENTITY_TYPE(Entity p0) { return invoke<Any>(0x5B994B1F68096953, p0); } // likely
 	static Any IS_ENTITY_AN_OBJECT(Entity p0) { return invoke<Any>(0x5C8A0210F5D85AB9, p0); } // likely
+	static float GET_ENTITY_ANIM_CURRENT_TIME(Entity p0, Any dict, Any clip) { return invoke<float>(0x61D7758C9D8ADFC7, p0, dict, clip); } // likely
 	static void SET_ENTITY_ANGULAR_VELOCITY(Entity p0, Vector3 p1) { return invoke<void>(0x6C024422F1CAC1EA, p0, p1); }
 	static Vector3 GET_ENTITY_COORDS(Entity p0, BOOL alive) { return invoke<Vector3>(0x6C660BB25792A0F9, p0, alive); }
 	static Vector3 _0x7704EFEB6CA5CF55(Entity p0) { return invoke<Vector3>(0x7704EFEB6CA5CF55, p0); } // guess: GET_ENTITY_RIGHT/FORWARD_VECTOR (normalised row +0x40)
@@ -146,8 +151,11 @@ namespace WEAPON {
 }
 
 namespace TASK {
+	static void STOP_ANIM_TASK(Entity ped, Any dict, Any clip, float blend) { return invoke<void>(0x2BF15FF56800C95E, ped, dict, clip, blend); } // likely
 	static void TASK_ENTER_VEHICLE(Entity ped, Entity veh) { return invoke<void>(0x3020D780C1CFFDD7, ped, veh); } // likely
 	static Any TASK_WARP_PED_INTO_VEHICLE(Entity veh, Entity ped, int seat) { return invoke<Any>(0x45C3A922203A309E, veh, ped, seat); } // likely
+	static void CLEAR_PED_TASKS_IMMEDIATELY(Entity ped) { return invoke<void>(0x8A0947B3918CD635, ped); } // guess
+	static void TASK_PLAY_ANIM(Entity ped, Any params) { return invoke<void>(0xB818030E885E113A, ped, params); } // likely
 }
 
 namespace OBJECT {
@@ -161,10 +169,14 @@ namespace STREAMING {
 	static Any HAS_MODEL_LOADED(Hash model) { return invoke<Any>(0x8D3BF9249A7145EE, model); } // likely
 	static Any _0x8E930071290C4928(Hash model) { return invoke<Any>(0x8E930071290C4928, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (b); naming pass 2026-11-27: this run: MM3 model look
 	static void REQUEST_MODEL(Hash model) { return invoke<void>(0x9DB903CF05D701C5, model); } // likely
+	static void REMOVE_ANIM_DICT(Any dict) { return invoke<void>(0xAC5CC2B9B89CEBAF, dict); } // likely
+	static void REQUEST_ANIM_DICT(Any dict) { return invoke<void>(0xCDE06B4B579D5D52, dict); } // likely
 	static Any IS_MODEL_A_VEHICLE(Hash model) { return invoke<Any>(0xD21824F5CAB09D98, model); } // likely
 	static void _0xDF53BC95D788C9F5(Hash key) { return invoke<void>(0xDF53BC95D788C9F5, key); } // guess: REQUEST_MODEL (u32 key variant); naming pass 2026-11-27: this run: 0x6D0BD40 through table
+	static BOOL _DOES_ANIM_DICT_EXIST(Any dict) { return invoke<BOOL>(0xF280EAF2AC80BB34, dict); } // likely
 	static Any _0xF3059961D8B11E46(Hash model) { return invoke<Any>(0xF3059961D8B11E46, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (c); naming pass 2026-11-27: this run: MM3 model look
 	static Any _0xF848F103C6D37271(Hash model) { return invoke<Any>(0xF848F103C6D37271, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE; naming pass 2026-11-27: this run: MM3 model lookup r
+	static BOOL HAS_ANIM_DICT_LOADED(Any dict) { return invoke<BOOL>(0xFF64BF35D8009017, dict); } // likely
 }
 
 namespace CAMERA {
