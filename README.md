@@ -37,7 +37,7 @@ Script native database for **Grand Theft Auto VI**: every native's 64-bit hash, 
 |---|---|
 | Natives (hash + handler) | 6,649 |
 | Named | 211 |
-| Confirmed in game | 18 |
+| Confirmed in game | 19 |
 
 `confidence` is one of:
 - `confirmed`: called in game and does what the name says
