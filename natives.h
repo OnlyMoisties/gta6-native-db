@@ -12,24 +12,24 @@ namespace PLAYER {
 	static Any GET_MAX_WANTED_LEVEL() { return invoke<Any>(0x1D4867B52FB3052E); } // likely
 	static Any PLAYER_ID() { return invoke<Any>(0x26A8372BB81C7A4F); } // guess
 	static Entity GET_PLAYER_PED(int player) { return invoke<Entity>(0x2DFE46C8D8A0DAA1, player); }
-	static void _0x307EF1D689D879F5() { return invoke<void>(0x307EF1D689D879F5); } // guess: local player sub-state reset (comp78880+4176 mode 5 -> 1); naming pass 2026-11-27: this ru
+	static void _0x307EF1D689D879F5() { return invoke<void>(0x307EF1D689D879F5); } // guess: local player sub-state reset (comp78880+4176 mode 5 -> 1); writes mode/time fields of a lo
 	static void _0x3C5C1656AED113D2(Entity ped, BOOL p1) { return invoke<void>(0x3C5C1656AED113D2, ped, p1); } // guess: player comp flag +16 bit 26
 	static void SET_PLAYER_INVINCIBLE(Entity ped, BOOL p1) { return invoke<void>(0x3CDC5451252F7504, ped, p1); }
 	static void _0x3DB4761858FD0535(Entity ped, BOOL p1) { return invoke<void>(0x3DB4761858FD0535, ped, p1); } // guess: player comp flag +16 bit 18
 	static void _0x3F4D07D3293F5738(Entity ped, BOOL p1) { return invoke<void>(0x3F4D07D3293F5738, ped, p1); } // guess: player comp flag +16 bit 5 (inverted); police/NPC-ignore candidate
 	static Entity PLAYER_PED_ID() { return invoke<Entity>(0x6471F11FF69D8A77); }
-	static Any _0x67F550CEA2069617(Entity ped) { return invoke<Any>(0x67F550CEA2069617, ped); } // guess: wanted info getter (only when wanted level > 0); naming pass 2026-11-27: this run: returns
+	static Any _0x67F550CEA2069617(Entity ped) { return invoke<Any>(0x67F550CEA2069617, ped); } // guess: wanted info getter (only when wanted level > 0); returns 0 unless PlayerComp4A+24316 (want
 	static void _0x69669A8B7D0EE1ED(Entity ped, BOOL p1) { return invoke<void>(0x69669A8B7D0EE1ED, ped, p1); } // guess: player comp flag +16 bit 24
 	static void _0x6A7ECA88BD1256CE(Entity ped, float p1) { return invoke<void>(0x6A7ECA88BD1256CE, ped, p1); } // guess: SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER (or swim); player comp +0x56B4; Arg(me).Arg(1.49f)
-	static void _0x7242767019B55A14(int character) { return invoke<void>(0x7242767019B55A14, character); } // guess: story character switch (Jason/Lucia) candidate; naming pass 2026-11-27: this run: uses the
+	static void _0x7242767019B55A14(int character) { return invoke<void>(0x7242767019B55A14, character); } // guess: story character switch (Jason/Lucia) candidate; uses the local player ped, references "Jas
 	static void SET_PLAYER_INVINCIBLE_BUT_HAS_REACTIONS(Entity ped, BOOL p1) { return invoke<void>(0x76DA47ADCB9CF589, ped, p1); } // guess
 	static void _0x7B8DBF7F6AEE79ED(Entity ped, BOOL p1) { return invoke<void>(0x7B8DBF7F6AEE79ED, ped, p1); } // guess: player comp flag +16 bit 22
 	static void SET_PLAYER_WANTED_LEVEL(Entity ped, int level) { return invoke<void>(0x88C97E5E37D82C5F, ped, level); }
 	static void _0x8A9EF83DB9739893(Entity ped, BOOL p1) { return invoke<void>(0x8A9EF83DB9739893, ped, p1); } // guess: player comp byte +23980
-	static Any _0x8D34043E3C6231B9(BOOL player) { return invoke<Any>(0x8D34043E3C6231B9, player); } // guess: IS_PLAYER_CONTROL_ON (candidate); naming pass 2026-11-27: this run: local player only; ret
+	static Any _0x8D34043E3C6231B9(BOOL player) { return invoke<Any>(0x8D34043E3C6231B9, player); } // guess: IS_PLAYER_CONTROL_ON (candidate); local player only; returns byte_C16C620 == 0
 	static void _0xB59B3DEC8EFBB72B(Entity ped, BOOL p1) { return invoke<void>(0xB59B3DEC8EFBB72B, ped, p1); } // guess: player comp flag +16 bit 25
-	static void _0xB5A5A173743AAAFC(int charKeyplayer, Hash model) { return invoke<void>(0xB5A5A173743AAAFC, charKeyplayer, model); } // guess: SET_PLAYER_MODEL candidate A; naming pass 2026-11-27: this run: GTA V SET_PLAYER_MODEL sha
-	static void _0xB8BE88D853EF6F30(int charKeyplayer, Hash model) { return invoke<void>(0xB8BE88D853EF6F30, charKeyplayer, model); } // guess: SET_PLAYER_MODEL candidate B; naming pass 2026-11-27: this run: twin of candidate A (0x5E4
+	static void _0xB5A5A173743AAAFC(int charKeyplayer, Hash model) { return invoke<void>(0xB5A5A173743AAAFC, charKeyplayer, model); } // guess: SET_PLAYER_MODEL candidate A
+	static void _0xB8BE88D853EF6F30(int charKeyplayer, Hash model) { return invoke<void>(0xB8BE88D853EF6F30, charKeyplayer, model); } // guess: SET_PLAYER_MODEL candidate B
 	static void _0xC1633965659D7DBA(Entity ped, BOOL p1) { return invoke<void>(0xC1633965659D7DBA, ped, p1); } // guess: player comp flag +16 bit 27
 	static void _0xC6E004E4798B2EC7(Entity ped, BOOL p1) { return invoke<void>(0xC6E004E4798B2EC7, ped, p1); } // guess: player comp flag +20 bit 5
 	static void _0xCC94A82A03884C23(Entity ped, BOOL p1) { return invoke<void>(0xCC94A82A03884C23, ped, p1); } // guess: player comp flag +16 bit 20
@@ -38,12 +38,12 @@ namespace PLAYER {
 	static void _0xE34DDDDEB5DCE9F9(Entity ped, BOOL p1) { return invoke<void>(0xE34DDDDEB5DCE9F9, ped, p1); } // guess: player comp flag +16 bit 4; police/NPC-ignore candidate
 	static void _0xEA51341D15921F32(int p0) { return invoke<void>(0xEA51341D15921F32, p0); } // guess: SET_MAX_WANTED_LEVEL (points variant); writes g_MaxWantedPoints
 	static Any GET_PLAYER_WANTED_LEVEL(Entity ped) { return invoke<Any>(0xF6740262543ACD06, ped); } // likely
-	static Any _0xFBD63755D7BFF6D3() { return invoke<Any>(0xFBD63755D7BFF6D3); } // guess: local player is story ped check (player_story000_00/01); naming pass 2026-11-27: this run:
+	static Any _0xFBD63755D7BFF6D3() { return invoke<Any>(0xFBD63755D7BFF6D3); } // guess: local player is story ped check (player_story000_00/01); compares the local player model w
 }
 
 namespace PED {
 	static Entity _0x1BAF6545A8D34CFD(Entity ped) { return invoke<Entity>(0x1BAF6545A8D34CFD, ped); } // likely: GET_VEHICLE_PED_IS_USING (comp71+2232, no flag test); alternative to 0xE5D157829F6B52FE
-	static Any _0x24A8C3D71998EF09(Entity ped, int type) { return invoke<Any>(0x24A8C3D71998EF09, ped, type); } // likely: IS_PED_IN_ANY_VEHICLE / IS_PED_IN_ANY_<type>; same flag test as GET_VEHICLE_PED_IS_IN
+	static Any _0x24A8C3D71998EF09(Entity ped, int type) { return invoke<Any>(0x24A8C3D71998EF09, ped, type); } // likely: IS_PED_IN_ANY_VEHICLE / IS_PED_IN_ANY_<type>; live 2026-11-28: returns false while driving
 	static Any GET_PED_CONFIG_FLAG(Entity ped, int flagId) { return invoke<Any>(0x376D4AEC811ACEE7, ped, flagId); } // likely
 	static void _0x38FC39F2C9AEC500(Entity ped) { return invoke<void>(0x38FC39F2C9AEC500, ped); } // guess: RESET/REVIVE health comp (sub_2E5D7B0); call on hurt ped, see if health refills
 	static Any SET_ENTITY_HEALTH(Entity ped, float health) { return invoke<Any>(0x3F1794613C2B48AB, ped, health); } // likely
@@ -167,15 +167,15 @@ namespace OBJECT {
 namespace STREAMING {
 	static Any IS_MODEL_A_PED(Hash model) { return invoke<Any>(0x292E82253C0F6216, model); } // likely
 	static Any HAS_MODEL_LOADED(Hash model) { return invoke<Any>(0x8D3BF9249A7145EE, model); } // likely
-	static Any _0x8E930071290C4928(Hash model) { return invoke<Any>(0x8E930071290C4928, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (b); naming pass 2026-11-27: this run: MM3 model look
+	static Any _0x8E930071290C4928(Hash model) { return invoke<Any>(0x8E930071290C4928, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (b)
 	static void REQUEST_MODEL(Hash model) { return invoke<void>(0x9DB903CF05D701C5, model); } // likely
 	static void REMOVE_ANIM_DICT(Any dict) { return invoke<void>(0xAC5CC2B9B89CEBAF, dict); } // likely
 	static void REQUEST_ANIM_DICT(Any dict) { return invoke<void>(0xCDE06B4B579D5D52, dict); } // likely
 	static Any IS_MODEL_A_VEHICLE(Hash model) { return invoke<Any>(0xD21824F5CAB09D98, model); } // likely
-	static void _0xDF53BC95D788C9F5(Hash key) { return invoke<void>(0xDF53BC95D788C9F5, key); } // guess: REQUEST_MODEL (u32 key variant); naming pass 2026-11-27: this run: 0x6D0BD40 through table
+	static void _0xDF53BC95D788C9F5(Hash key) { return invoke<void>(0xDF53BC95D788C9F5, key); } // guess: REQUEST_MODEL (u32 key variant)
 	static BOOL _DOES_ANIM_DICT_EXIST(Any dict) { return invoke<BOOL>(0xF280EAF2AC80BB34, dict); } // likely
-	static Any _0xF3059961D8B11E46(Hash model) { return invoke<Any>(0xF3059961D8B11E46, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (c); naming pass 2026-11-27: this run: MM3 model look
-	static Any _0xF848F103C6D37271(Hash model) { return invoke<Any>(0xF848F103C6D37271, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE; naming pass 2026-11-27: this run: MM3 model lookup r
+	static Any _0xF3059961D8B11E46(Hash model) { return invoke<Any>(0xF3059961D8B11E46, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE (c)
+	static Any _0xF848F103C6D37271(Hash model) { return invoke<Any>(0xF848F103C6D37271, model); } // guess: IS_MODEL_VALID / IS_MODEL_IN_CDIMAGE
 	static BOOL HAS_ANIM_DICT_LOADED(Any dict) { return invoke<BOOL>(0xFF64BF35D8009017, dict); } // likely
 }
 
@@ -225,27 +225,27 @@ namespace MISC {
 
 namespace CLOCK {
 	static void _POSIX_TIME_SUBTRACT_SECONDS(Any int_, int seconds) { return invoke<void>(0x14C14198DE653C4E, int_, seconds); } // guess
-	static void _0x323021395B59566A(Any int_, int value) { return invoke<void>(0x323021395B59566A, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58760); naming pass 2026-11-27: this run: same family
+	static void _0x323021395B59566A(Any int_, int value) { return invoke<void>(0x323021395B59566A, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58760); same family
 	static void PAUSE_CLOCK(int toggle) { return invoke<void>(0x6D40C881B2E5A6F3, toggle); } // likely
-	static void _0x78887E27C51AC622(Any int_, int y, int mo, int d, int h, int mi, int s) { return invoke<void>(0x78887E27C51AC622, int_, y, mo, d, h, mi, s); } // guess: _ADD_TIME_TO_DATE_TIME (y,m,d,h,mi,s); naming pass 2026-11-27: this run: unpacks *dt (0x23
-	static void _0x7C6034E238A3B554(Any int_, int value) { return invoke<void>(0x7C6034E238A3B554, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58800); naming pass 2026-11-27: this run: same family
+	static void _0x78887E27C51AC622(Any int_, int y, int mo, int d, int h, int mi, int s) { return invoke<void>(0x78887E27C51AC622, int_, y, mo, d, h, mi, s); } // guess: _ADD_TIME_TO_DATE_TIME (y,m,d,h,mi,s); unpacks *dt (0x23EF120), adds fields (0x23EF7E0, 0x
+	static void _0x7C6034E238A3B554(Any int_, int value) { return invoke<void>(0x7C6034E238A3B554, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58800); same family
 	static void ADD_TO_CLOCK_TIME(int hours, int minutes, int seconds) { return invoke<void>(0x88FE2CC95483DAE3, hours, minutes, seconds); } // likely
-	static void _0x96963E57B68D659A(int p0, int p1, Any x6) { return invoke<void>(0x96963E57B68D659A, p0, p1, x6); } // guess: _CONVERT_POSIX_TIME variant (2 ints + 6 out); naming pass 2026-11-27: this run: sibling of
-	static void _0xAF864E5A1784B7A6(Any int_, int value) { return invoke<void>(0xAF864E5A1784B7A6, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58D70); naming pass 2026-11-27: this run: same family
-	static void _0xB0C7B08B39252AA9(int posix, Any y, Any mo, Any d, Any h, Any mi, Any s) { return invoke<void>(0xB0C7B08B39252AA9, posix, y, mo, d, h, mi, s); } // guess: _CONVERT_POSIX_TIME (to y/m/d/h/m/s); naming pass 2026-11-27: this run: 1 int + 6 out poin
-	static void _0xB900CCD4D815908B(int p0, Any x6) { return invoke<void>(0xB900CCD4D815908B, p0, x6); } // guess: _GET_GAME_CLOCK_AS_POSIX (out ptrs); naming pass 2026-11-27: this run: reads g_GameClock y
-	static void _0xB973BE8AF0D5B150(Any int_, int value) { return invoke<void>(0xB973BE8AF0D5B150, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58CD0); naming pass 2026-11-27: this run: same family
-	static Any _0xC2141194B0CD85A4(int p0) { return invoke<Any>(0xC2141194B0CD85A4, p0); } // guess: _GET_GAME_CLOCK_AS_POSIX (variant); naming pass 2026-11-27: this run: reads g_GameClock ye
-	static void _0xC3A458699A45079D(Any int_, int value) { return invoke<void>(0xC3A458699A45079D, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F586C0); naming pass 2026-11-27: this run: same unpack/repack fa
+	static void _0x96963E57B68D659A(int p0, int p1, Any x6) { return invoke<void>(0x96963E57B68D659A, p0, p1, x6); } // guess: _CONVERT_POSIX_TIME variant (2 ints + 6 out); sibling of 0xB0C7B08B39252AA9
+	static void _0xAF864E5A1784B7A6(Any int_, int value) { return invoke<void>(0xAF864E5A1784B7A6, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58D70); same family
+	static void _0xB0C7B08B39252AA9(int posix, Any y, Any mo, Any d, Any h, Any mi, Any s) { return invoke<void>(0xB0C7B08B39252AA9, posix, y, mo, d, h, mi, s); } // guess: _CONVERT_POSIX_TIME (to y/m/d/h/m/s); 1 int + 6 out pointers (RDR2 GET_POSIX_TIME shape)
+	static void _0xB900CCD4D815908B(int p0, Any x6) { return invoke<void>(0xB900CCD4D815908B, p0, x6); } // guess: _GET_GAME_CLOCK_AS_POSIX (out ptrs); reads g_GameClock year-1971
+	static void _0xB973BE8AF0D5B150(Any int_, int value) { return invoke<void>(0xB973BE8AF0D5B150, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F58CD0); same family
+	static Any _0xC2141194B0CD85A4(int p0) { return invoke<Any>(0xC2141194B0CD85A4, p0); } // guess: _GET_GAME_CLOCK_AS_POSIX (variant); reads g_GameClock year-1971 and converts
+	static void _0xC3A458699A45079D(Any int_, int value) { return invoke<void>(0xC3A458699A45079D, int_, value); } // guess: _POSIX_TIME_SET_FIELD (0x2F586C0); same unpack/repack family as _POSIX_TIME_SET_HOUR
 	static void _POSIX_TIME_SET_HOUR(Any int_, int hour) { return invoke<void>(0xCE7502732F028AF2, int_, hour); } // guess
 	static void _RESET_MILLISECONDS_PER_GAME_MINUTE() { return invoke<void>(0xD20E6BAF34F4CF18); } // likely
 	static Any _IS_CLOCK_PAUSED() { return invoke<Any>(0xE140157F368C1995); } // likely
-	static void _0xE464B64A5E486E31(Any int_, int x6) { return invoke<void>(0xE464B64A5E486E31, int_, x6); } // guess: _ADD_TIME_TO_DATE_TIME variant; naming pass 2026-11-27: this run: same body shape as 0x788
+	static void _0xE464B64A5E486E31(Any int_, int x6) { return invoke<void>(0xE464B64A5E486E31, int_, x6); } // guess: _ADD_TIME_TO_DATE_TIME variant; same body shape as 0x78887E27C51AC622
 }
 
 namespace HUD {
-	static void _0x30B2B1F2CA2DFA11(int p0, Any out) { return invoke<void>(0x30B2B1F2CA2DFA11, p0, out); } // guess: localised/label string op (string table lookup); naming pass 2026-11-27: this run: fills a
-	static void _0xF03D6B0B7AB5351B(int p0, int p1, Any p2) { return invoke<void>(0xF03D6B0B7AB5351B, p0, p1, p2); } // guess: localised string op (Rage.fwLocalisedStringScript); naming pass 2026-11-27: this run: refe
+	static void _0x30B2B1F2CA2DFA11(int p0, Any out) { return invoke<void>(0x30B2B1F2CA2DFA11, p0, out); } // guess: localised/label string op (string table lookup); fills an out buffer from a table keyed th
+	static void _0xF03D6B0B7AB5351B(int p0, int p1, Any p2) { return invoke<void>(0xF03D6B0B7AB5351B, p0, p1, p2); } // guess: localised string op (Rage.fwLocalisedStringScript); references the "Rage.fwLocalisedString
 }
 
 namespace HUD/APP {
@@ -253,25 +253,31 @@ namespace HUD/APP {
 }
 
 namespace INVENTORY {
+	static BOOL _INVENTORY_TRANSACTION_COMMIT(int slot) { return invoke<BOOL>(0x0F6ED769F4BE5742, slot); } // likely
+	static BOOL _INVENTORY_TRANSACTION_ADD_OP(int slot, Any op) { return invoke<BOOL>(0x3478D513180FEE2F, slot, op); } // likely
+	static int _INVENTORY_TRANSACTION_GET_STATE(int slot) { return invoke<int>(0x3F096D50335764C0, slot); } // guess
+	static int _INVENTORY_TRANSACTION_BEGIN(int inventory, Any reason, int flag) { return invoke<int>(0x63DA4F4BDF9233AA, inventory, reason, flag); } // likely
+	static void _INVENTORY_TRANSACTION_ABORT(int slot) { return invoke<void>(0x9BD7612F1564857B, slot); } // likely
 	static Any _0xB5861D31A27F7772(int invId, int currency, int location, int amount, Any out) { return invoke<Any>(0xB5861D31A27F7772, invId, currency, location, amount, out); } // likely: COLLECT_PAYMENT_STACKS / CAN_AFFORD (inv, currency, location, amount, out array); wraps 0x
 	static Any _0xC18C6FA3D796192A(int invId, Any ptr) { return invoke<Any>(0xC18C6FA3D796192A, invId, ptr); } // likely: EXECUTE_INVENTORY_TRANSACTION (script txn struct type 0x23D1470118D0F6AD); struct copied b
+	static Any _SET_INVENTORY_ITEM_COUNT(Entity ped, Any item, int count) { return invoke<Any>(0xEE189281A02E1E0F, ped, item, count); } // likely
 }
 
 namespace MISC (STRING/ID) {
-	static Any _0x1EEF0DE8A8245FB6(Any id, Any id1) { return invoke<Any>(0x1EEF0DE8A8245FB6, id, id1); } // guess: _ARE_TYPED_IDS_EQUAL (ARE_STRINGS_EQUAL analogue); naming pass 2026-11-27: this run: both 
-	static Any _0x30D35713A7A8A53C(Any id) { return invoke<Any>(0x30D35713A7A8A53C, id); } // guess: _GET_HASH_KEY_OF_TYPED_ID (GET_HASH_KEY analogue); naming pass 2026-11-27: this run: valid
+	static Any _0x1EEF0DE8A8245FB6(Any id, Any id1) { return invoke<Any>(0x1EEF0DE8A8245FB6, id, id1); } // guess: _ARE_TYPED_IDS_EQUAL (ARE_STRINGS_EQUAL analogue); both validated by 0x6E383D0; equal when
+	static Any _0x30D35713A7A8A53C(Any id) { return invoke<Any>(0x30D35713A7A8A53C, id); } // guess: _GET_HASH_KEY_OF_TYPED_ID (GET_HASH_KEY analogue); validates the id (0x6E383D0), formats i
 	static Any _IS_TYPED_ID_LOCAL(Any id) { return invoke<Any>(0x7CA254F9DFD62ED1, id); } // guess
-	static Any _0xF571BECC908646C4(Any id) { return invoke<Any>(0xF571BECC908646C4, id); } // guess: _IS_TYPED_ID_VALID (IS_STRING_NULL analogue); naming pass 2026-11-27: this run: returns 0x
+	static Any _0xF571BECC908646C4(Any id) { return invoke<Any>(0xF571BECC908646C4, id); } // guess: _IS_TYPED_ID_VALID (IS_STRING_NULL analogue); returns 0x85C4610(id, ..., 1), the same chec
 }
 
 namespace MISC (WEATHER) {
-	static void _0x247EEB5028B53208(BOOL p0) { return invoke<void>(0x247EEB5028B53208, p0); } // guess: weather-block bool setter (byte_D796D50); naming pass 2026-11-27: this run: writes byte_D7
-	static Any _0x3ECFDDB46CE4A0B3() { return invoke<Any>(0x3ECFDDB46CE4A0B3); } // guess: GET_RAIN_LEVEL (weather state float +4); naming pass 2026-11-27: this run: returns xmmword
-	static Any _0x538F38AD956F1774() { return invoke<Any>(0x538F38AD956F1774); } // guess: weather-block bool getter (byte_D796D50); naming pass 2026-11-27: this run: returns byte_D
-	static void _0x5E2192A205C1C357(Hash weather, Any p1) { return invoke<void>(0x5E2192A205C1C357, weather, p1); } // guess: SET_WEATHER_TYPE_* (by hash, alias table); naming pass 2026-11-27: this run: remaps the ha
+	static void _0x247EEB5028B53208(BOOL p0) { return invoke<void>(0x247EEB5028B53208, p0); } // guess: weather-block bool setter (byte_D796D50); writes byte_D796D50 = arg!=0; getter 0x538F38AD9
+	static Any _0x3ECFDDB46CE4A0B3() { return invoke<Any>(0x3ECFDDB46CE4A0B3); } // guess: GET_RAIN_LEVEL (weather state float +4); returns xmmword_D796D80+4 (weather state block ne
+	static Any _0x538F38AD956F1774() { return invoke<Any>(0x538F38AD956F1774); } // guess: weather-block bool getter (byte_D796D50); returns byte_D796D50
+	static void _0x5E2192A205C1C357(Hash weather, Any p1) { return invoke<void>(0x5E2192A205C1C357, weather, p1); } // guess: SET_WEATHER_TYPE_* (by hash, alias table); remaps the hash through the D796A50 alias table
 	static Any _GET_OVERRIDE_WEATHER() { return invoke<Any>(0xA830EBBC8EF3BBB2); } // guess
-	static void _0xAF7AB7A9697D509F(float level) { return invoke<void>(0xAF7AB7A9697D509F, level); } // guess: SET_RAIN (level); naming pass 2026-11-27: this run: writes xmmword_ABAB480+4 and max-combi
-	static Any _0xBE41E8F6E1A28D8F() { return invoke<Any>(0xBE41E8F6E1A28D8F); } // guess: GET_SNOW_LEVEL (weather state float +8); naming pass 2026-11-27: this run: returns xmmword
+	static void _0xAF7AB7A9697D509F(float level) { return invoke<void>(0xAF7AB7A9697D509F, level); } // guess: SET_RAIN (level); writes xmmword_ABAB480+4 and max-combines with the neighbour levels unle
+	static Any _0xBE41E8F6E1A28D8F() { return invoke<Any>(0xBE41E8F6E1A28D8F); } // guess: GET_SNOW_LEVEL (weather state float +8); returns xmmword_D796D80+8
 	static void CLEAR_OVERRIDE_WEATHER() { return invoke<void>(0xD887F29B1E4B71CB); } // guess
 	static Any GET_WIND_SPEED() { return invoke<Any>(0xFBEEAF5B004818B1); } // guess
 }
